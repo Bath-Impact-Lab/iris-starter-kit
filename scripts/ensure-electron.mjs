@@ -47,8 +47,6 @@ if (!process.env.ELECTRON_EXEC_PATH && !binaryInstalled()) {
     fail(`Electron's installer failed (exit code ${result.status ?? result.signal}), see its output above.`);
   }
   if (!binaryInstalled()) {
-    // Electron 34 unzips with extract-zip, whose yauzl 2 dependency stops
-    // after the first file on Node 26 while the installer still exits 0.
-    fail('Electron\'s installer exited without unpacking the binary. Check that `npm ls yauzl` shows 3.x (see "overrides" in the root package.json).');
+    fail('Electron\'s installer exited without unpacking the binary. Delete node_modules/electron and run npm install again.');
   }
 }
